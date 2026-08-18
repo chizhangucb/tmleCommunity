@@ -32,6 +32,18 @@ install.packages("https://h2o-release.s3.amazonaws.com/h2o-ensemble/R/h2oEnsembl
 remotes::install_github("tlverse/sl3")
 ```
 
+If the installation fails with
+
+    Error: object 'pFormula' is not exported by 'namespace:plm'
+
+it is because recent versions of the `plm` package no longer export the `pFormula` function that `tmleCommunity` uses. Install an older release of `plm` (e.g., version 2.1-12) from the CRAN archive and then install `tmleCommunity` again:
+
+```{R install_plm, eval=F}
+# plm (an older release that still exports pFormula)
+install.packages("https://cran.r-project.org/src/contrib/Archive/plm/plm_2.1-12.tar.gz", repos = NULL)
+remotes::install_github("chizhangucb/tmleCommunity")
+```
+
 Alternatively, you could download the entire packge to the local path (e.g., Desktop) by either clicking the (green) download button on the this page, or cloning the repo through terminal via the following code
 
 ```console
